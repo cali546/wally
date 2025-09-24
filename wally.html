@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Wally</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  body {
+    background: url('wally1.jpg') center/cover no-repeat;
+    margin:0; padding:50px;
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    min-height:100vh;
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align:center;
+  }
+
+  h2 {
+    text-shadow:2px2px5px rgba(0,0,0,0.7);
+    margin-bottom:20px;
+  }
+
+  .galeria {
+    display:flex;
+    gap:0;
+  }
+
+  .foto {
+    width:200px;
+    height:200px;
+    cursor:pointer;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    object-fit:cover;
+  }
+
+  .agrandar {
+    transform: scale(1.3);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+  }
+
+  .descripcion {
+    margin-top:20px;
+    font-size:1rem;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+  }
+
+  .btn-animated {
+    background:linear-gradient(45deg,#0d6efd,#6f42c1);
+    color:white;
+    margin-top:20px;
+    padding:10px 25px;
+    border:none;
+    border-radius:8px;
+    font-size:1rem;
+    cursor:pointer;
+    transition:0.5s;
+    text-decoration:none;
+    display:inline-block;
+  }
+  .btn-animated:hover {
+    background:linear-gradient(45deg,#6f42c1,#0d6efd);
+    transform:scale(1.1);
+  }
+</style>
+</head>
+<body>
+
+<h2>Wally Adonai</h2>
+
+<div class="galeria">
+  <img src="wally2.jpg" class="foto">
+  <img src="wally3.jpg" class="foto">
+  <img src="wally4.jpg" class="foto">
+</div>
+
+<div class="descripcion">
+Se encuentra ubicado en siglo, cerca de la Carrera de Medicina. Para cualquier información contáctame al número 68410607.
+</div>
+
+<a href="index.html" class="btn-animated">Volver al inicio</a>
+
+<script>
+  document.querySelectorAll('.foto').forEach(foto => {
+    foto.addEventListener('click', () => {
+      if(foto.classList.contains('agrandar')) {
+        foto.classList.remove('agrandar');
+      } else {
+        foto.classList.add('agrandar');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
